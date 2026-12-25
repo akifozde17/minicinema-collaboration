@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1b" /><meta name="description" content="SanaApp MiniCinema ile fikrinden hikâye ve animasyon filmi oluştur." />
+  <title>MiniCinema | SanaApp</title><link rel="stylesheet" href="/minicinema/style.css?v=6" />
+</head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">S</span><span>SanaApp <i>MiniCinema</i></span></a><div class="top-actions"><a class="back-link" href="/">SanaApp</a><select id="language" aria-label="Interface language"><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="en">English</option></select></div></header>
+<main><section class="intro"><div class="eyebrow">SANAAPP ORIGINAL · MINICINEMA</div><h1 data-i18n="headline">Fikrini yaz. <span>Hikâyeni oluştur.</span></h1><p data-i18n="intro">Fikrinden özgün bir hikâye oluştur, dilini seç ve animasyon filmini hazırla.</p></section>
+<section class="workspace">
+<div class="editor panel" id="editor">
+<div class="panel-heading"><div><span class="step">01</span><h2 data-i18n="ideaTitle">Film fikrin</h2></div><span class="duration">MIN. 3 KELİME</span></div>
+<label for="idea" data-i18n="ideaLabel">Filmin nasıl bir konudan bahsetsin?</label><textarea id="idea" maxlength="700" placeholder="Örn: Soğuk bir kış akşamı kaybolan küçük bir köpek..." data-i18n-placeholder="ideaPlaceholder"></textarea>
+<div class="field-meta"><span id="wordHint" data-i18n="wordHint">En az 3 kelime yaz.</span><span id="charCount">0 / 700</span></div>
+<div class="panel-heading compact"><div><span class="step">02</span><h2 data-i18n="languageSettings">Film dili ve altyazı</h2></div></div>
+<label for="movieLanguage" data-i18n="movieLanguage">Seslendirme / film dili</label><select id="movieLanguage" class="wide-select"><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="en">English</option><option value="nl" disabled>Nederlands — Yakında</option><option value="nl-BE" disabled>Vlaams — Yakında</option><option value="fr" disabled>Français — Yakında</option><option value="it" disabled>Italiano — Yakında</option></select>
+<label for="subtitleLanguage" data-i18n="subtitleLanguage">Altyazı dili</label><select id="subtitleLanguage" class="wide-select"><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="en">English</option><option value="nl" disabled>Nederlands — Yakında</option><option value="nl-BE" disabled>Vlaams — Yakında</option><option value="fr" disabled>Français — Yakında</option><option value="it" disabled>Italiano — Yakında</option><option value="none">Altyazı yok</option></select>
+<p class="fineprint" data-i18n="languageNote">Hikâye seçilen seslendirme dilinde yazılır; altyazı aynı hikâyeden çevrilir.</p>
+<div class="editor-actions"><button id="generateStory" class="primary"><span data-i18n="generateStory">Hikâyeyi oluştur</span><span>↗</span></button><button id="sample" class="text-button" data-i18n="sample">Örnek fikir</button></div>
+<div class="divider"></div>
+<div id="storySection" hidden>
+<div class="panel-heading compact"><div><span class="step">03</span><h2 data-i18n="storyResult">Oluşturulan hikâye</h2></div><button id="newFilm" class="text-button" data-i18n="newFilm">Yeni film</button></div>
+<h3 id="storyTitle" class="generated-title"></h3><textarea id="generatedStory" class="generated-story" maxlength="3000" aria-label="Generated story"></textarea>
+<label for="generatedSubtitle" data-i18n="subtitleText">Altyazı metni</label><textarea id="generatedSubtitle" class="generated-story" maxlength="3000" readonly aria-label="Generated subtitles"></textarea>
+<div class="divider"></div>
+<div class="panel-heading compact"><div><span class="step">04</span><h2 data-i18n="sceneTitle">Film sahneleri</h2></div><span class="muted">6 SCENE</span></div><div id="sceneList" class="scene-list"></div>
+
+</div></div>
+<div class="preview-column"><div class="preview panel"><div class="preview-head"><div><span class="step">05</span><h2 data-i18n="previewTitle">Film önizlemesi</h2></div><span class="live-dot" id="readyLabel">BEKLEMEDE</span></div>
+<div class="screen" id="screen"><canvas id="filmCanvas" width="1280" height="720" hidden></canvas><video id="videoPreview" controls playsinline hidden></video><div class="screen-glow"></div><div class="screen-content"><div class="screen-symbol">✦</div><div class="screen-title">MiniCinema</div><div class="screen-subtitle" id="previewText" data-i18n="previewEmpty">Hikâyen burada canlanacak</div></div><div class="screen-footer"><span>SANAAPP ORIGINAL</span><span id="screenTime">00:00</span></div></div>
+<div class="progress-track"><div id="progress"></div></div><div class="workflow-actions"><button id="render" class="render-button" disabled><span data-i18n="renderVideo">Animasyonu hazırla</span><span>▶</span></button><button id="differentStory" class="different-story-button" disabled data-i18n="differentStory">Hikâyeyi beğenmedim – farklı yaz</button></div><div class="film-actions" hidden><button id="playFilm" class="text-button" disabled>▶ Sesli önizleme</button><button id="stopFilm" class="text-button" disabled>■ Durdur</button></div><div class="preview-controls"><span id="status" data-i18n="statusReady">Önce fikrini yaz.</span><span class="muted">FREE PLAN</span></div><div id="downloadArea" class="download-area" hidden></div></div>
+<div class="coming panel"><div class="coming-icon">✧</div><div><span class="coming-label" data-i18n="freeLabel">ÜCRETSİZ ALTYAPI</span><h3 data-i18n="aiTitle">AI hikâye üretimi</h3><p data-i18n="aiText">Gemini ücretsiz kullanım kotası ile hikâye üretimi. Kota sınırları geçerlidir.</p></div></div>
+<div class="tech-note"><span>●</span><span data-i18n="localNote">Hikâye isteği güvenli sunucu fonksiyonundan gönderilir.</span></div></div>
+</section></main><footer><span>© SanaApp MiniCinema</span><span data-i18n="footer">Fikirlerinden kısa filmlere.</span></footer></div>
+<script src="/minicinema/app.js?v=6"></script></body></html>
